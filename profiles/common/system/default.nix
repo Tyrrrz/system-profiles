@@ -9,8 +9,8 @@
     ./locale.nix
     ./network.nix
     ./power.nix
+    ./security-keys.nix
     ./users.nix
     ./virtualization.nix
-    ./yubikey.nix
   ];
 }

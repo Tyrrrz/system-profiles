@@ -14,6 +14,7 @@
       proton-vpn
       vlc
       xh
+      yubioath-flutter
     ];
 
     programs = {
