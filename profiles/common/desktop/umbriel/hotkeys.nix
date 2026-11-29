@@ -28,6 +28,10 @@
           };
 
           # Noctalia actions
+          "XF86PowerOff" = {
+            action = "spawn noctalia msg panel-toggle session";
+            repeat = false;
+          };
           "Mod" = {
             action = "spawn noctalia msg panel-toggle launcher";
             repeat = false;

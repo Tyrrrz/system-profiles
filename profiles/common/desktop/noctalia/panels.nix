@@ -55,14 +55,17 @@
             }
             {
               action = "logout";
+              countdown_seconds = 3;
               variant = "primary";
             }
             {
               action = "reboot";
+              countdown_seconds = 3;
               variant = "destructive";
             }
             {
               action = "shutdown";
+              countdown_seconds = 3;
               variant = "destructive";
             }
           ];
