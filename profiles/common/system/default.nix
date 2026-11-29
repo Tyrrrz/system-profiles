@@ -10,6 +10,7 @@
     ./network.nix
     ./power.nix
     ./security-keys.nix
+    ./systemd.nix
     ./users.nix
     ./virtualization.nix
   ];
