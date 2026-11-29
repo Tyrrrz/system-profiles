@@ -37,11 +37,11 @@
         '';
       };
 
+      # Define custom sidebar bookmarks for all file managers and pickers
       gtk = {
         enable = true;
 
         gtk3 = {
-          # Define custom sidebar bookmarks for all file managers and pickers
           bookmarks = [
             "file:///etc/nixos NixOS Config"
           ]
@@ -49,6 +49,21 @@
           ++ lib.mapAttrsToList (_: dir: "file://${dir} ${builtins.baseNameOf dir}") (
             (lib.filterAttrs (_: dir: lib.isString dir) config.xdg.userDirs) // config.xdg.userDirs.extraConfig
           );
+        };
+      };
+
+      # Use Luciole as the default file chooser
+      xdg.portal = {
+        enable = true;
+
+        extraPortals = [
+          config.programs.luciole.package
+        ];
+
+        config.common = {
+          "org.freedesktop.impl.portal.FileChooser" = [
+            "luciole"
+          ];
         };
       };
     };
