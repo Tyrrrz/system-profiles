@@ -5,7 +5,6 @@
     ./meta
     ./programs
     ./system
-    ./theme
   ];
 
   options = {

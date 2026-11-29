@@ -4,6 +4,7 @@
     ./bluetooth.nix
     ./boot.nix
     ./firmware.nix
+    ./fonts.nix
     ./locale.nix
     ./network.nix
     ./power.nix
