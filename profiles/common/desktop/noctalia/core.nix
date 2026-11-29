@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 {
   # Use GNOME Keyring for managing secrets
   services.gnome.gnome-keyring.enable = true;

@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, ... }:
 {
   users.users.${config.profile.primaryUserName} = {
     isNormalUser = true;
