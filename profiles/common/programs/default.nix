@@ -9,6 +9,7 @@
     ./gamemode.nix
     ./git.nix
     ./luciole.nix
+    ./opencode.nix
     ./other.nix
     ./starship.nix
     ./virt-manager.nix

@@ -21,7 +21,6 @@
       fastfetch.enable = true;
       gh.enable = true;
       jq.enable = true;
-      opencode.enable = true;
       ripgrep.enable = true;
     };
 
