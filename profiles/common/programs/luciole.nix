@@ -16,6 +16,7 @@
 
         settings = {
           browser = {
+            always_show_tab_bar = false;
             view_mode = "list";
             show_hidden = true;
             show_permanent_deletion = true;
