@@ -46,9 +46,12 @@
             "file:///etc/nixos NixOS Config"
           ]
           # Preserve default XDG bookmarks
-          ++ lib.mapAttrsToList (_: dir: "file://${dir} ${builtins.baseNameOf dir}") (
-            (lib.filterAttrs (_: dir: lib.isString dir) config.xdg.userDirs) // config.xdg.userDirs.extraConfig
-          );
+          ++ lib.pipe config.xdg.userDirs [
+            (lib.filterAttrs (_: dir: lib.isString dir))
+            (dirs: dirs // config.xdg.userDirs.extraConfig)
+            (lib.mapAttrsToList (_: dir: "file://${dir} ${builtins.baseNameOf dir}"))
+            lib.unique
+          ];
         };
       };
 
