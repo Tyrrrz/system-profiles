@@ -20,6 +20,7 @@
             view_mode = "list";
             show_hidden = true;
             show_permanent_deletion = true;
+            show_preview = false;
           };
         };
       };
