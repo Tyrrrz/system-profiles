@@ -4,8 +4,8 @@ This is a collection of my Linux system profiles, powered by NixOS.
 
 ## Usage
 
-- Clone or download this repository to anywhere on the system.
-- Remove everything from your local `/etc/nixos/configuration.nix` except LUKS mappings, system state version, and any other machine-specific settings.
+- Clone or download this repository to anywhere onto the system.
+- Remove everything from your local `/etc/nixos/configuration.nix` except LUKS mappings, system state version, and other machine-specific settings.
 - Execute `bootstrap/copy.sh` to create a local flake at `/etc/nixos/flake.nix`.
 - Execute `bootstrap/rebuild.sh <PROFILE>` to rebuild the system using the specified profile (e.g., `bootstrap/rebuild.sh nomad`).
 
