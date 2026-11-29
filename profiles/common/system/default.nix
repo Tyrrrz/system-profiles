@@ -5,6 +5,7 @@
     ./boot.nix
     ./firmware.nix
     ./fonts.nix
+    ./gvfs.nix
     ./locale.nix
     ./network.nix
     ./power.nix

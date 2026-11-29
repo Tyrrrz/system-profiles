@@ -5,9 +5,6 @@
   ...
 }:
 {
-  # Support for Trash and remote folders
-  services.gvfs.enable = true;
-
   home-manager.users.${config.profile.primaryUserName} =
     { config, ... }:
     {
