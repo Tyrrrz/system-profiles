@@ -6,5 +6,5 @@
   services.upower.enable = true;
 
   # Don't power off on the power key
-  services.logind.powerKey = "ignore";
+  services.logind.settings.Login.HandlePowerKey = "ignore";
 }
