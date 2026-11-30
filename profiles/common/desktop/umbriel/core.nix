@@ -19,7 +19,7 @@
             keyboard = {
               layout = "us,ua";
               variant = ",winkeysenhanced";
-              options = "grp:alts_toggle";
+              options = "grp:alt_shift_toggle";
               track_layout = "window";
             };
 
