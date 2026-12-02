@@ -45,7 +45,6 @@
           "keyboard_layout"
           "tray"
           "notifications"
-          "clipboard"
           "group:hardware"
           "battery"
           "session"
