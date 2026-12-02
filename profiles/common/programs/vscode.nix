@@ -33,6 +33,7 @@
           "editor.linkedEditing" = true;
           "editor.renderWhitespace" = "boundary";
           "editor.smoothScrolling" = true;
+          "extensions.ignoreRecommendations" = true;
           "files.insertFinalNewline" = true;
           "files.trimFinalNewlines" = true;
           "files.trimTrailingWhitespace" = true;
