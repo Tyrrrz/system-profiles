@@ -6,13 +6,6 @@
 }:
 {
   home-manager.users.${config.profile.primaryUserName} = {
-    home.packages = with pkgs; [
-      # Sound theme for terminal bell
-      sound-theme-freedesktop
-      # Sound player for terminal bell
-      libcanberra-gtk3
-    ];
-
     programs.foot = {
       enable = true;
 
@@ -25,7 +18,7 @@
         bell = {
           urgent = "yes";
           notify = "yes";
-          command = "${lib.getExe' pkgs.libcanberra-gtk3 "canberra-gtk-play"} --id=bell";
+          command = "${lib.getExe' pkgs.pulseaudio "paplay"} ${pkgs.sound-theme-freedesktop}/share/sounds/freedesktop/stereo/bell.oga";
           command-focused = "yes";
         };
       };
