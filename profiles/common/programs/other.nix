@@ -8,7 +8,6 @@
   home-manager.users.${config.profile.primaryUserName} = {
     home.packages = with pkgs; [
       fragments
-      google-chrome
       libreoffice
       micro
       proton-vpn

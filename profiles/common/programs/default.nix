@@ -4,6 +4,7 @@
     ./atuin.nix
     ./bash.nix
     ./bat.nix
+    ./chrome.nix
     ./evolution.nix
     ./eza.nix
     ./foot.nix
