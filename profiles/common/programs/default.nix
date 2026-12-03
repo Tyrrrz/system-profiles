@@ -10,12 +10,15 @@
     ./foot.nix
     ./gamemode.nix
     ./git.nix
+    ./libreoffice.nix
     ./luciole.nix
+    ./micro.nix
     ./opencode.nix
     ./other.nix
     ./ssh.nix
     ./starship.nix
     ./virt-manager.nix
+    ./vlc.nix
     ./vscode.nix
     ./zoxide.nix
   ];

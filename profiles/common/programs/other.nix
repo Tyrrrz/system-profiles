@@ -8,10 +8,7 @@
   home-manager.users.${config.profile.primaryUserName} = {
     home.packages = with pkgs; [
       fragments
-      libreoffice
-      micro
       proton-vpn
-      vlc
       xh
       yubioath-flutter
     ];

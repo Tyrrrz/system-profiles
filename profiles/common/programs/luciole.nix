@@ -61,13 +61,16 @@
         };
       };
 
-      # Use Luciole as the default file manager
+      # Make Luciole the default file manager
       xdg.mimeApps = {
         enable = true;
-        defaultApplicationPackages = [ config.programs.luciole.package ];
+
+        defaultApplicationPackages = [
+          config.programs.luciole.package
+        ];
       };
 
-      # Use Luciole as the default file chooser
+      # Make Luciole the default file chooser
       xdg.portal = {
         enable = true;
 

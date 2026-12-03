@@ -7,6 +7,7 @@
         enable = true;
       };
 
+      # Make Chrome the default web browser
       xdg.mimeApps = {
         enable = true;
 
