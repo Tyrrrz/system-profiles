@@ -5,7 +5,10 @@
       enable = true;
 
       cli = {
-        theme = "one-dark";
+        theme = {
+          name = "one-dark";
+          mode = "system";
+        };
 
         tabs = {
           mode = "off";
