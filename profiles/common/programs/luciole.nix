@@ -45,8 +45,16 @@
           ]
           # Preserve default XDG bookmarks
           ++ lib.pipe config.xdg.userDirs [
-            (lib.filterAttrs (_: dir: lib.isString dir))
             (dirs: dirs // config.xdg.userDirs.extraConfig)
+            # Filter out attributes that throw (e.g., deprecated ones)
+            # and non-string value (e.g., functions)
+            (lib.filterAttrs (
+              _: dir:
+              let
+                result = builtins.tryEval dir;
+              in
+              result.success && lib.isString result.value
+            ))
             (lib.mapAttrsToList (_: dir: "file://${dir} ${builtins.baseNameOf dir}"))
             lib.unique
           ];
