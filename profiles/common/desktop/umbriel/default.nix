@@ -4,4 +4,6 @@
     ./hotkeys.nix
     ./theme.nix
   ];
+
+  home-manager.sharedModules = [ ./home-module.nix ];
 }
