@@ -6,6 +6,10 @@
 
       cli = {
         theme = "one-dark";
+
+        tabs = {
+          mode = "off";
+        };
       };
     };
   };
