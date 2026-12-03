@@ -1,8 +1,23 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   home-manager.users.${config.profile.primaryUserName} = {
     programs.vscode = {
       enable = true;
+
+      # Copilot's native module loads OpenSSL at runtime, which isn't on the default library path on NixOS
+      package = pkgs.vscode.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
+        postFixup = (old.postFixup or "") + ''
+          wrapProgram $out/bin/code \
+            --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pkgs.openssl ]}
+        '';
+      });
+
       mutableExtensionsDir = false;
 
       argvSettings = {
