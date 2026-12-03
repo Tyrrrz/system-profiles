@@ -24,6 +24,7 @@
       };
     };
 
+    # Make Foot the default terminal
     xdg.terminal-exec = {
       enable = true;
 

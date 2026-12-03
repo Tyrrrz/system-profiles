@@ -28,7 +28,6 @@
         };
 
         directory = {
-          disabled = false;
           truncation_length = 3;
           truncation_symbol = "…/";
           style = "cyan";
@@ -42,16 +41,16 @@
         };
 
         git_status = {
-          conflicted = "=\$count";
-          ahead = "⇡\$count";
-          behind = "⇣\$count";
-          diverged = "⇕⇡\$ahead_behind";
-          untracked = "?\$count";
+          conflicted = "=$count";
+          ahead = "⇡$count";
+          behind = "⇣$count";
+          diverged = "⇕⇡$ahead_behind";
+          untracked = "?$count";
           stashed = "*";
           modified = "*";
-          staged = "[+\$count](green)";
-          renamed = "»\$count";
-          deleted = "✘\$count";
+          staged = "[+$count](green)";
+          renamed = "»$count";
+          deleted = "✘$count";
           format = "([\\($all_status$ahead_behind\\)]($style) )";
         };
 

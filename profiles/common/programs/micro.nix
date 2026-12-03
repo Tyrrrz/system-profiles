@@ -16,7 +16,7 @@
         ];
       };
 
-      # Make Micro the default editor for terminal
+      # Make Micro the default text editor for the terminal
       home.sessionVariables = {
         EDITOR = "micro";
         VISUAL = "micro";

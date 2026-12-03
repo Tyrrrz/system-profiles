@@ -1,5 +1,7 @@
 { pkgs, ... }:
 {
+  nixpkgs.config.allowUnfree = true;
+
   nix = {
     settings = {
       experimental-features = [
@@ -17,8 +19,6 @@
       options = "--delete-older-than 7d";
     };
   };
-
-  nixpkgs.config.allowUnfree = true;
 
   documentation.nixos.enable = false;
 

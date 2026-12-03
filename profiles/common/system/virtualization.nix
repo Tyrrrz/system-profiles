@@ -19,7 +19,7 @@
     spiceUSBRedirection.enable = true;
   };
 
-  # Ensure the libvirt default network is active and autostarted
+  # Ensure the libvirt default network starts automatically
   systemd.services.libvirt-default-network = {
     description = "Ensure libvirt default network is active and autostarted";
     wantedBy = [ "multi-user.target" ];
