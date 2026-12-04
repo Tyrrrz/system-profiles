@@ -2,16 +2,20 @@
 {
   fonts = {
     packages = with pkgs; [
-      dejavu_fonts
+      # Primary font
+      noto-fonts
+      # Chinese-Japanese-Korean font
+      noto-fonts-cjk-sans
+      # Emoji font
       noto-fonts-color-emoji
-      # Provides nerd font symbols to all monospaced fonts
+      # Nerd font
       nerd-fonts.symbols-only
     ];
 
     fontconfig.defaultFonts = {
-      serif = [ "DejaVu Serif" ];
-      sansSerif = [ "DejaVu Sans" ];
-      monospace = [ "DejaVu Sans Mono" ];
+      serif = [ "Noto Serif" ];
+      sansSerif = [ "Noto Sans" ];
+      monospace = [ "Noto Sans Mono" ];
       emoji = [ "Noto Color Emoji" ];
     };
   };
