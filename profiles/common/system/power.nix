@@ -16,6 +16,9 @@
       # Don't switch power profiles automatically
       TLP_AUTO_SWITCH = 0;
 
+      # Start in balanced mode on boot
+      TLP_PROFILE_DEFAULT = "BAL";
+
       # Performance mode: unlocked
       PLATFORM_PROFILE_ON_AC = "performance";
       CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
