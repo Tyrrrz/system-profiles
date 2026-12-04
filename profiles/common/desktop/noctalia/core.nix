@@ -1,8 +1,5 @@
 { config, ... }:
 {
-  # Use GNOME Keyring for managing secrets
-  services.gnome.gnome-keyring.enable = true;
-
   home-manager.users.${config.profile.primaryUserName} = {
     programs.noctalia = {
       enable = true;

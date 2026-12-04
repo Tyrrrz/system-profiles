@@ -20,10 +20,4 @@
       output.scale = 1.0;
     };
   };
-
-  # Unlock the keyring automatically when logging in through the greeter
-  security.pam.services.greetd.enableGnomeKeyring = true;
-
-  # Disable U2F for the greeter since we need the typed password to unlock the keyring anyway
-  security.pam.services.greetd.u2f.enable = false;
 }

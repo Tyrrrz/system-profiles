@@ -6,6 +6,7 @@
     ./firmware.nix
     ./fonts.nix
     ./gvfs.nix
+    ./keyring.nix
     ./locale.nix
     ./network.nix
     ./power.nix
