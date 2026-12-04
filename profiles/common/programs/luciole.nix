@@ -22,19 +22,6 @@
         };
       };
 
-      # Script: Open in VS Code
-      xdg.dataFile."luciole/scripts/Open in VS Code" = {
-        executable = true;
-        text = ''
-          #!${pkgs.runtimeShell}
-          if [ "$#" -gt 0 ]; then
-              exec ${lib.getExe config.programs.vscode.package} "$@"
-          else
-              exec ${lib.getExe config.programs.vscode.package} "$PWD"
-          fi
-        '';
-      };
-
       # Define custom sidebar bookmarks for all file managers and pickers
       gtk = {
         enable = true;
@@ -61,13 +48,17 @@
         };
       };
 
-      # Make Luciole the default file manager
-      xdg.mimeApps = {
-        enable = true;
-
-        defaultApplicationPackages = [
-          config.programs.luciole.package
-        ];
+      # Script: Open in VS Code
+      xdg.dataFile."luciole/scripts/Open in VS Code" = {
+        executable = true;
+        text = ''
+          #!${pkgs.runtimeShell}
+          if [ "$#" -gt 0 ]; then
+              exec ${lib.getExe config.programs.vscode.package} "$@"
+          else
+              exec ${lib.getExe config.programs.vscode.package} "$PWD"
+          fi
+        '';
       };
 
       # Make Luciole the default file chooser

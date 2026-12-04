@@ -4,21 +4,19 @@
     ./atuin.nix
     ./bash.nix
     ./bat.nix
-    ./chrome.nix
     ./evolution.nix
     ./eza.nix
     ./foot.nix
     ./gamemode.nix
     ./git.nix
-    ./libreoffice.nix
     ./luciole.nix
     ./micro.nix
+    ./mime.nix
     ./opencode.nix
     ./other.nix
     ./ssh.nix
     ./starship.nix
     ./virt-manager.nix
-    ./vlc.nix
     ./vscode.nix
     ./zoxide.nix
   ];

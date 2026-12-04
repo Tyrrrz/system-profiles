@@ -9,6 +9,8 @@
     home.packages = with pkgs; [
       fragments
       proton-vpn
+      qview
+      vlc
       xh
       yubioath-flutter
     ];
@@ -17,7 +19,9 @@
       btop.enable = true;
       fastfetch.enable = true;
       gh.enable = true;
+      google-chrome.enable = true;
       jq.enable = true;
+      libreoffice.enable = true;
       ripgrep.enable = true;
     };
   };

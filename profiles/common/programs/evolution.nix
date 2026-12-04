@@ -10,14 +10,5 @@
         layout = 0;
       };
     };
-
-    # Make Evolution the default mail client
-    xdg.mimeApps = {
-      enable = true;
-
-      defaultApplicationPackages = [
-        pkgs.evolution
-      ];
-    };
   };
 }
