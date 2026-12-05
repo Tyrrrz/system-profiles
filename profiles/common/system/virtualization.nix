@@ -5,11 +5,19 @@
 
     docker = {
       enable = true;
+
+      # Start Docker daemon on first use rather than on boot
+      enableOnBoot = false;
+
       autoPrune.enable = true;
     };
 
     libvirtd = {
       enable = true;
+
+      # Don't restart previously running guests on boot
+      onBoot = "ignore";
+
       qemu = {
         package = pkgs.qemu;
         swtpm.enable = true;
@@ -22,7 +30,8 @@
   # Ensure the libvirt default network starts automatically
   systemd.services.libvirt-default-network = {
     description = "Ensure libvirt default network is active and autostarted";
-    wantedBy = [ "multi-user.target" ];
+    wantedBy = [ "libvirtd.service" ];
+    partOf = [ "libvirtd.service" ];
     after = [ "libvirtd.service" ];
     requires = [ "libvirtd.service" ];
     path = [ config.virtualisation.libvirtd.package ];
