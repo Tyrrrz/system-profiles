@@ -14,9 +14,9 @@
     ./mime.nix
     ./opencode.nix
     ./other.nix
+    ./quickemu.nix
     ./ssh.nix
     ./starship.nix
-    ./virt-manager.nix
     ./vscode.nix
     ./zoxide.nix
   ];
