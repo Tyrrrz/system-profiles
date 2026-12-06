@@ -1,7 +1,4 @@
 {
-  # Don't power off on the power key
-  services.logind.settings.Login.HandlePowerKey = "ignore";
-
   # Power and battery management
   services.upower.enable = true;
 
@@ -46,4 +43,7 @@
       CPU_HWP_DYN_BOOST_ON_SAV = 0;
     };
   };
+
+  # Disable native handling of the power key to allow it to be managed by other software
+  services.logind.settings.Login.HandlePowerKey = "ignore";
 }

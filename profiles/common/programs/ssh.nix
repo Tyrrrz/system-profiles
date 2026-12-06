@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   programs.ssh = {
-    # Enable askpass mechanism for non-terminal SSH prompts
+    # Enable the askpass mechanism for non-terminal SSH prompts
     enableAskPassword = true;
     askPassword = "${pkgs.openssh-askpass}/libexec/gtk-ssh-askpass";
 
