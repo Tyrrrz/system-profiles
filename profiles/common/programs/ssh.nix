@@ -1,27 +1,13 @@
 { pkgs, ... }:
 {
   programs.ssh = {
-    startAgent = true;
-
-    # Enable ask password flow for non-terminal SSH prompts
+    # Enable askpass mechanism for non-terminal SSH prompts
     enableAskPassword = true;
     askPassword = "${pkgs.openssh-askpass}/libexec/gtk-ssh-askpass";
-  };
 
-  # Load resident key handles (created via `ssh-keygen -K`) into the agent
-  systemd.user.services.ssh-add-resident-keys = {
-    description = "Load resident FIDO2 SSH key handles into ssh-agent";
-    wantedBy = [ "default.target" ];
-    after = [ "ssh-agent.service" ];
-    requires = [ "ssh-agent.service" ];
-    environment.SSH_AUTH_SOCK = "%t/ssh-agent";
-    path = [ pkgs.openssh ];
-    serviceConfig.Type = "oneshot";
-    script = ''
-      shopt -s nullglob
-      for key in "$HOME"/.ssh/id_*_sk_rk*; do
-        [[ $key == *.pub ]] || ssh-add "$key"
-      done
-    '';
+    # SSH agent is used to expose SSH identities to clients without exposing the actual SSH keys,
+    # which is useful for scenarios like DevContainers.
+    # We're using GNOME keyring, which provides its own SSH agent, so disable the built-in one.
+    startAgent = false;
   };
 }

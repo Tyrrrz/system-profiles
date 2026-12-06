@@ -11,8 +11,7 @@
     docker = {
       enable = true;
 
-      # Don't start docker daemon on boot.
-      # It will still start automatically when needed.
+      # Run the docker daemon only when needed, rather than on boot
       enableOnBoot = false;
 
       autoPrune.enable = true;
@@ -24,22 +23,19 @@
       # Don't restart previously running guests on boot
       onBoot = "ignore";
 
-      qemu = {
-        package = pkgs.qemu;
-        swtpm.enable = true;
-      };
+      # Enable emulated TPM for QEMU guests
+      qemu.swtpm.enable = true;
     };
 
     spiceUSBRedirection.enable = true;
   };
 
-  # Don't start libvirt daemon on boot.
-  # It will still start automatically when needed.
+  # Run the libvirt daemon only when needed, rather than on boot
   systemd.services.libvirtd.wantedBy = lib.mkForce [ ];
 
   # Ensure that libvirt's default network starts with libvirt
   systemd.services.libvirt-default-network = {
-    description = "Ensure libvirt default network is active and autostarted";
+    description = "Ensure libvirt default network starts automatically";
     wantedBy = [ "libvirtd.service" ];
     partOf = [ "libvirtd.service" ];
     after = [ "libvirtd.service" ];
@@ -50,7 +46,7 @@
       RemainAfterExit = true;
     };
     script = ''
-      virsh net-autostart default || true
+      virsh net-autostart default
       virsh net-info default | grep -q 'Active:.*yes' || virsh net-start default
     '';
   };

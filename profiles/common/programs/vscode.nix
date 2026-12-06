@@ -9,6 +9,11 @@
     programs.vscode = {
       enable = true;
 
+      argvSettings = {
+        # Explicitly use GNOME Keyring, even on non-GNOME environments
+        password-store = "gnome-libsecret";
+      };
+
       # Copilot's native module loads OpenSSL at runtime, which isn't on the default library path on NixOS
       package = pkgs.vscode.overrideAttrs (old: {
         nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
@@ -19,11 +24,6 @@
       });
 
       mutableExtensionsDir = false;
-
-      argvSettings = {
-        # Explicitly use GNOME Keyring, even on non-GNOME environments
-        password-store = "gnome-libsecret";
-      };
 
       profiles.default = {
         extensions = with pkgs.vscode-extensions; [

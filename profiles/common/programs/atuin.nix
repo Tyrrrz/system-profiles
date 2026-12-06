@@ -4,6 +4,7 @@
     # Replacement for history search
     programs.atuin = {
       enable = true;
+
       enableBashIntegration = true;
       enableFishIntegration = true;
       enableNushellIntegration = true;

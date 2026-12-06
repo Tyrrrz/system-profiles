@@ -9,9 +9,10 @@
   services.tlp = {
     enable = true;
 
-    # Provide power-profile-daemon-compatible interface
+    # Provide interface compatible with the power-profile-daemon interface
     pd.enable = true;
 
+    # TODO: settings format has changed in recent TLP versions; verify compatibility when upgrading
     settings = {
       # Don't switch power profiles automatically
       TLP_AUTO_SWITCH = 0;

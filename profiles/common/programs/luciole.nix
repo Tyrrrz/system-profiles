@@ -22,7 +22,7 @@
         };
       };
 
-      # Define custom sidebar bookmarks for all file managers and pickers
+      # Define custom sidebar bookmarks
       gtk = {
         enable = true;
 
@@ -34,7 +34,7 @@
           ++ lib.pipe config.xdg.userDirs [
             (dirs: dirs // config.xdg.userDirs.extraConfig)
             # Filter out attributes that throw (e.g., deprecated ones)
-            # and non-string value (e.g., functions)
+            # and non-string values (e.g., functions).
             (lib.filterAttrs (
               _: dir:
               let

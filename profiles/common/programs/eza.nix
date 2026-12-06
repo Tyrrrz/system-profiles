@@ -4,6 +4,7 @@
     # Replacement for `ls`
     programs.eza = {
       enable = true;
+
       enableBashIntegration = true;
       enableFishIntegration = true;
       enableNushellIntegration = true;

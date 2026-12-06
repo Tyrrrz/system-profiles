@@ -6,10 +6,10 @@
     ./firmware.nix
     ./fonts.nix
     ./gvfs.nix
-    ./keyring.nix
     ./locale.nix
     ./network.nix
     ./power.nix
+    ./secrets.nix
     ./security-keys.nix
     ./systemd.nix
     ./users.nix
