@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   virtualisation = {
     containers.enable = true;
@@ -6,7 +11,8 @@
     docker = {
       enable = true;
 
-      # Start Docker daemon on first use rather than on boot
+      # Don't start docker daemon on boot.
+      # It will still start automatically when needed.
       enableOnBoot = false;
 
       autoPrune.enable = true;
@@ -27,7 +33,11 @@
     spiceUSBRedirection.enable = true;
   };
 
-  # Ensure the libvirt default network starts automatically
+  # Don't start libvirt daemon on boot.
+  # It will still start automatically when needed.
+  systemd.services.libvirtd.wantedBy = lib.mkForce [ ];
+
+  # Ensure that libvirt's default network starts with libvirt
   systemd.services.libvirt-default-network = {
     description = "Ensure libvirt default network is active and autostarted";
     wantedBy = [ "libvirtd.service" ];
@@ -45,11 +55,9 @@
     '';
   };
 
-  users.users.${config.profile.primaryUserName} = {
-    extraGroups = [
-      "docker"
-      "libvirtd"
-      "kvm"
-    ];
-  };
+  users.users.${config.profile.primaryUserName}.extraGroups = [
+    "docker"
+    "libvirtd"
+    "kvm"
+  ];
 }

@@ -30,7 +30,7 @@
     firewall.enable = true;
   };
 
-  users.users.${config.profile.primaryUserName} = {
-    extraGroups = [ "networkmanager" ];
-  };
+  users.users.${config.profile.primaryUserName}.extraGroups = [
+    "networkmanager"
+  ];
 }

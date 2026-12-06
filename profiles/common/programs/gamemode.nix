@@ -4,7 +4,7 @@
     enable = true;
   };
 
-  users.users.${config.profile.primaryUserName} = {
-    extraGroups = [ "gamemode" ];
-  };
+  users.users.${config.profile.primaryUserName}.extraGroups = [
+    "gamemode"
+  ];
 }
