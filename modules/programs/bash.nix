@@ -4,9 +4,11 @@
     programs.bash = {
       enable = true;
 
-      # Enable the bell sound
+      # Enable the bell sound (only in interactive shells)
       bashrcExtra = ''
-        bind 'set bell-style audible'
+        if [[ $- == *i* ]]; then
+          bind 'set bell-style audible'
+        fi
       '';
     };
   };
