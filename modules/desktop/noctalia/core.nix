@@ -1,0 +1,31 @@
+{ config, ... }:
+{
+  home-manager.users.${config.host.primaryUser} = {
+    programs.noctalia = {
+      enable = true;
+
+      settings = {
+        bluetooth = {
+          connect_when_enabled = true;
+          connection_notifications = true;
+        };
+
+        location = {
+          auto_locate = true;
+        };
+
+        nightlight = {
+          enabled = true;
+        };
+
+        shell = {
+          clipboard_enabled = false;
+          external_ip_enabled = true;
+          polkit_agent = true;
+          screen_time_enabled = true;
+          settings_expand_all_groups = true;
+        };
+      };
+    };
+  };
+}
