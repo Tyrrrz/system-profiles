@@ -22,32 +22,6 @@
         };
       };
 
-      # Define custom sidebar bookmarks
-      gtk = {
-        enable = true;
-
-        gtk3 = {
-          bookmarks = [
-            "file:///etc/nixos NixOS Config"
-          ]
-          # Preserve default XDG bookmarks
-          ++ lib.pipe config.xdg.userDirs [
-            (dirs: dirs // config.xdg.userDirs.extraConfig)
-            # Filter out attributes that throw (e.g., deprecated ones)
-            # and non-string values (e.g., functions).
-            (lib.filterAttrs (
-              _: dir:
-              let
-                result = builtins.tryEval dir;
-              in
-              result.success && lib.isString result.value
-            ))
-            (lib.mapAttrsToList (_: dir: "file://${dir} ${builtins.baseNameOf dir}"))
-            lib.unique
-          ];
-        };
-      };
-
       # Script: Open in VS Code
       xdg.dataFile."luciole/scripts/Open in VS Code" = {
         executable = true;
