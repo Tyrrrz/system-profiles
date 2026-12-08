@@ -77,6 +77,8 @@
 
         clock = {
           capsule = false;
+          format = "{:%H:%M:%S}";
+          tooltip_format = "{:%A, %B %d, %Y}";
           font_weight = 800;
         };
 
