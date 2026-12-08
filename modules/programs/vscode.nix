@@ -41,7 +41,7 @@
           ];
           "diffEditor.ignoreTrimWhitespace" = false;
           "editor.cursorBlinking" = "smooth";
-          "editor.cursorStyle" = "block";
+          "editor.cursorStyle" = "line";
           "editor.cursorSmoothCaretAnimation" = "on";
           "editor.fontLigatures" = true;
           "editor.formatOnSave" = true;
@@ -62,6 +62,7 @@
             "scminput" = false;
           };
           "github.copilot.nextEditSuggestions.enabled" = true;
+          "terminal.integrated.cursorStyle" = "line";
           "terminal.integrated.smoothScrolling" = true;
           "terminal.integrated.fontLigatures.enabled" = true;
           "workbench.colorTheme" = "GitHub Dark";

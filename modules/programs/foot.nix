@@ -15,6 +15,10 @@
           pad = "12x12 center";
         };
 
+        cursor = {
+          style = "beam";
+        };
+
         bell = {
           urgent = "yes";
           notify = "yes";
