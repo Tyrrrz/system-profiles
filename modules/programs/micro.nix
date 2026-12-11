@@ -5,6 +5,13 @@
     {
       programs.micro = {
         enable = true;
+
+        settings = {
+          clipboard = "terminal";
+          scrollbar = true;
+          softwrap = true;
+          wordwrap = true;
+        };
       };
 
       # Make Micro the default text editor for the terminal
