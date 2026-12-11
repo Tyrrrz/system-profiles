@@ -48,7 +48,8 @@
       };
     };
 
-    # Noctalia's templates require a bit of manual plumbing to work with GTK applications
+    # Some manual plumbing is required for Noctalia's themes to apply to programs whose settings are managed by Home Manager
+
     gtk = {
       enable = true;
 
@@ -60,10 +61,15 @@
       gtk4.theme = null;
     };
 
-    # Noctalia's templates require a bit of manual plumbing to work with QT applications
     qt = {
       enable = true;
       platformTheme.name = "qtct";
+    };
+
+    programs = {
+      foot.settings.main.include = "~/.config/foot/themes/noctalia";
+      umbriel.settings.include.optional.files = [ "noctalia.toml" ];
+      btop.settings.color_theme = "noctalia";
     };
   };
 }
