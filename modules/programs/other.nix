@@ -11,6 +11,7 @@
       p7zip
       proton-vpn
       qview
+      signal-desktop
       vlc
       xh
       yubioath-flutter
