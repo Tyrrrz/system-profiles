@@ -7,11 +7,11 @@
 
   home-manager.users.${config.host.primaryUser} = {
     home.packages = with pkgs; [
-      fragments
       p7zip
       proton-vpn
       qview
       signal-desktop
+      transmission_4-gtk
       vlc
       xh
       yubioath-flutter

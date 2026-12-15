@@ -15,6 +15,7 @@
           config.programs.google-chrome.finalPackage
           config.programs.luciole.package
           config.programs.vscode.package
+          pkgs.transmission_4-gtk
         ];
       };
     };
