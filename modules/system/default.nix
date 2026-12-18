@@ -11,6 +11,7 @@
     ./power.nix
     ./secrets.nix
     ./security-keys.nix
+    ./serial.nix
     ./systemd.nix
     ./users.nix
     ./virtualization.nix
