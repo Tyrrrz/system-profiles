@@ -73,6 +73,20 @@
           "window.restoreWindows" = "none";
           "vsicons.dontShowNewVersionMessage" = true;
         };
+
+        keybindings = [
+          # Ctrl+C copies only when there's a selection, otherwise it interrupts as usual
+          {
+            key = "ctrl+c";
+            command = "workbench.action.terminal.copySelection";
+            when = "terminalFocus && terminalTextSelectedInFocused";
+          }
+          {
+            key = "ctrl+v";
+            command = "workbench.action.terminal.paste";
+            when = "terminalFocus";
+          }
+        ];
       };
     };
   };

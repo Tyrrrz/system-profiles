@@ -6,8 +6,8 @@
     ./bat.nix
     ./evolution.nix
     ./eza.nix
-    ./foot.nix
     ./gamemode.nix
+    ./ghostty.nix
     ./git.nix
     ./luciole.nix
     ./micro.nix

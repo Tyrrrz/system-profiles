@@ -18,7 +18,7 @@
           enable_builtin_templates = true;
           builtin_ids = [
             "btop"
-            "foot"
+            "ghostty"
             "gtk3"
             "gtk4"
             "kcolorscheme"
@@ -67,7 +67,7 @@
     };
 
     programs = {
-      foot.settings.main.include = "~/.config/foot/themes/noctalia";
+      ghostty.settings.theme = "noctalia";
       umbriel.settings.include.optional.files = [ "noctalia.toml" ];
       btop.settings.color_theme = "noctalia";
     };
