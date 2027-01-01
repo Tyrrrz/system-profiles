@@ -20,6 +20,11 @@
     };
   };
 
+  # Remove stale boot entries after garbage collection
+  systemd.services.nix-gc.postStart = ''
+    /nix/var/nix/profiles/system/bin/switch-to-configuration boot
+  '';
+
   documentation.nixos.enable = false;
 
   environment.systemPackages = with pkgs; [
