@@ -7,7 +7,6 @@
 
   home-manager.users.${config.host.primaryUser} = {
     home.packages = with pkgs; [
-      p7zip
       proton-vpn
       qview
       signal-desktop
